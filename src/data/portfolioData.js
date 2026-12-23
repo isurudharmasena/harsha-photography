@@ -335,7 +335,7 @@ export const SERVICES = [
     id: 'graduation',
     number: '01',
     title: 'Graduation Sessions',
-    duration: '1 – 2 Hours · Solo, Couples, or Friends',
+    duration: '30 Mins – 1 Hour · Solo, Couples, or Friends',
     description:
       'Celebrate your academic milestone with timeless portraits at your campus, The Forks, Assiniboine Park, or a location meaningful to you.',
     highlights: [
@@ -363,7 +363,7 @@ export const SERVICES = [
     id: 'casual',
     number: '03',
     title: 'Casual & Family Portraits',
-    duration: '1 – 1.5 Hours · Golden Hour / Outdoor',
+    duration: '30 Mins – 1 Hour · Golden Hour / Outdoor',
     description:
       'Relaxed, authentic portrait sessions for families, couples, and individuals set against Winnipeg’s parks, architecture, and seasonal landscapes.',
     highlights: [
