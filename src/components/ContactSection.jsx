@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Facebook, Instagram, MapPin, Send } from 'lucide-react';
+import {
+  CheckCircle2,
+  Facebook,
+  Instagram,
+  Loader2,
+  Mail,
+  MapPin,
+  Send,
+} from 'lucide-react';
 import { SITE_INFO } from '../data/portfolioData';
 
 const SESSION_OPTIONS = ['Graduation', 'Birthday', 'Casual', 'Other'];
@@ -20,12 +28,15 @@ export function ContactSection({ preselectedSession }) {
     preferredDate: '',
     message: '',
   });
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     if (preselectedSession) {
       setFormData((prev) => ({ ...prev, sessionType: preselectedSession }));
       setSubmitted(false);
+      setSubmitError('');
     }
   }, [preselectedSession]);
 
@@ -34,9 +45,63 @@ export function ContactSection({ preselectedSession }) {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `${formData.sessionType} Photography Inquiry — ${formData.name || 'New Client'}`
+    );
+    const bodyLines = [
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Session Type: ${formData.sessionType}`,
+      formData.preferredDate ? `Preferred Date: ${formData.preferredDate}` : null,
+      formData.referral ? `How they heard about you: ${formData.referral}` : null,
+      '',
+      'Message:',
+      formData.message,
+    ].filter((line) => line !== null);
+    return `mailto:${SITE_INFO.email}?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitError('');
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${SITE_INFO.email}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            _replyto: formData.email,
+            _subject: `New ${formData.sessionType} Inquiry from ${formData.name} — Harsha Photography`,
+            _template: 'table',
+            session_type: formData.sessionType,
+            preferred_date: formData.preferredDate || 'Not specified',
+            heard_about_us: formData.referral || 'Not specified',
+            message: formData.message,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Unable to send message right now.');
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitError(
+        `Could not reach the form server right now. You can send your inquiry directly to ${SITE_INFO.email} using the button below.`
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -46,7 +111,7 @@ export function ContactSection({ preselectedSession }) {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          {/* Left Column: Intro & Direct Socials */}
+          {/* Left Column: Intro & Direct Contact */}
           <div className="lg:col-span-5">
             <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#D4B483]">
               Inquire &amp; Book
@@ -59,6 +124,23 @@ export function ContactSection({ preselectedSession }) {
             </p>
 
             <div className="mt-10 space-y-5 border-t border-[#27272C] pt-8">
+              <a
+                href={`mailto:${SITE_INFO.email}`}
+                className="group flex items-start gap-4"
+              >
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-[#27272C] bg-[#121215] text-[#D4B483] transition-colors group-hover:border-[#D4B483]">
+                  <Mail className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#F4F1EA] group-hover:text-[#D4B483]">
+                    Email
+                  </p>
+                  <p className="mt-1 text-sm font-light text-[#A3A098]">
+                    {SITE_INFO.email}
+                  </p>
+                </div>
+              </a>
+
               <div className="flex items-start gap-4">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-[#27272C] bg-[#121215] text-[#D4B483]">
                   <MapPin className="h-4 w-4" />
@@ -127,9 +209,14 @@ export function ContactSection({ preselectedSession }) {
                     <span className="text-[#E8D4B0]">
                       {formData.sessionType}
                     </span>{' '}
-                    session has been prepared. You can also message me directly
-                    on Instagram ({SITE_INFO.socials.instagramHandle}) for the
-                    fastest reply.
+                    session has been sent to{' '}
+                    <a
+                      href={`mailto:${SITE_INFO.email}`}
+                      className="text-[#E8D4B0] underline decoration-[#D4B483]/50 underline-offset-4 hover:text-[#D4B483]"
+                    >
+                      {SITE_INFO.email}
+                    </a>
+                    . I&apos;ll get back to you shortly!
                   </p>
                   <button
                     type="button"
@@ -282,12 +369,35 @@ export function ContactSection({ preselectedSession }) {
                     />
                   </div>
 
+                  {submitError && (
+                    <div className="border border-[#D4B483]/40 bg-[#0B0B0C] p-4 text-xs text-[#E8D4B0]">
+                      <p>{submitError}</p>
+                      <a
+                        href={buildMailtoHref()}
+                        className="mt-3 inline-flex items-center gap-2 border border-[#D4B483] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#E8D4B0] hover:bg-[#D4B483] hover:text-[#0B0B0C]"
+                      >
+                        <Mail className="h-3.5 w-3.5" />
+                        Open in Email App
+                      </a>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2.5 bg-[#D4B483] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#0B0B0C] transition-colors hover:bg-[#E8D4B0] sm:w-auto"
+                    disabled={submitting}
+                    className="inline-flex w-full items-center justify-center gap-2.5 bg-[#D4B483] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#0B0B0C] transition-colors hover:bg-[#E8D4B0] disabled:opacity-60 sm:w-auto"
                   >
-                    <span>Send Message</span>
-                    <Send className="h-3.5 w-3.5" />
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Send Message</span>
+                        <Send className="h-3.5 w-3.5" />
+                      </>
+                    )}
                   </button>
                 </form>
               )}

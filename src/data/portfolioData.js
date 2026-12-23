@@ -2,6 +2,7 @@ export const SITE_INFO = {
   brandName: 'Harsha Photography',
   photographerName: 'Isuru Dharmasena',
   location: 'Winnipeg, Manitoba',
+  email: 'harshaphotowpg@gmail.com',
   tagline: 'Creating lasting memories, one frame at a time.',
   heroSubtitle:
     'Portrait, graduation, birthday, family, and event photography in Winnipeg — crafted with warmth, authenticity, and timeless editorial light.',
