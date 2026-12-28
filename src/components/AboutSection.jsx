@@ -36,8 +36,8 @@ export function AboutSection() {
 
           {/* Story Column */}
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <BrandMark className="h-9 w-9 text-[#F4F1EA]" />
+            <div className="flex flex-col items-start gap-4">
+              <BrandMark variant="full" className="h-20 w-auto" />
               <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#D4B483]">
                 Behind the Lens
               </span>

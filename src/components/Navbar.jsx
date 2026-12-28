@@ -35,7 +35,7 @@ export function Navbar() {
           href="#top"
           className="group flex items-center gap-3 text-[#F4F1EA] focus:outline-none"
         >
-          <BrandMark className="h-9 w-9 text-[#F4F1EA] transition-transform duration-300 group-hover:scale-105" />
+          <BrandMark className="h-8 w-auto transition-transform duration-300 group-hover:scale-105 sm:h-9" />
           <div className="leading-none">
             <span className="block font-serif text-xl font-medium tracking-wide text-[#F4F1EA] sm:text-2xl">
               {SITE_INFO.brandName}

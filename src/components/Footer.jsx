@@ -7,14 +7,14 @@ export function Footer() {
     <footer className="border-t border-[#27272C] bg-[#0B0B0C] py-14">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-          <div className="flex items-center gap-3">
-            <BrandMark className="h-8 w-8 text-[#F4F1EA]" />
-            <div>
-              <p className="font-serif text-xl text-[#F4F1EA]">
-                {SITE_INFO.brandName}
+          <div className="flex items-center gap-4">
+            <BrandMark variant="full" className="h-14 w-auto" />
+            <div className="border-l border-[#27272C] pl-4">
+              <p className="font-serif text-lg text-[#F4F1EA]">
+                {SITE_INFO.photographerName}
               </p>
               <p className="text-[11px] uppercase tracking-[0.22em] text-[#A3A098]">
-                {SITE_INFO.photographerName} · {SITE_INFO.location}
+                {SITE_INFO.location}
               </p>
             </div>
           </div>
