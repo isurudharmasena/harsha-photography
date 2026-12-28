@@ -26,9 +26,6 @@ export function AboutSection() {
                   <p className="font-serif text-xl text-[#F4F1EA]">
                     {SITE_INFO.photographerName}
                   </p>
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-[#D4B483]">
-                    Founder &amp; Lead Photographer
-                  </p>
                 </div>
               </div>
             </div>
