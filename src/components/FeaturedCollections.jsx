@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { FEATURED_COLLECTIONS } from '../data/portfolioData';
+import { FEATURED_COLLECTIONS, PORTFOLIO_PHOTOS } from '../data/portfolioData';
 
 export function FeaturedCollections({ onSelectCategory }) {
   const handleSelect = (categoryId) => {
@@ -29,45 +29,50 @@ export function FeaturedCollections({ onSelectCategory }) {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURED_COLLECTIONS.map((col) => (
-            <button
-              key={col.id}
-              type="button"
-              onClick={() => handleSelect(col.id)}
-              className="group relative flex aspect-[4/5] w-full flex-col justify-end overflow-hidden border border-[#27272C] bg-[#121215] text-left focus:outline-none focus:ring-2 focus:ring-[#D4B483]"
-            >
-              <img
-                src={col.coverUrl}
-                alt={`${col.title} photography collection`}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-[#0B0B0C]/75 to-[#0B0B0C]/15 transition-opacity duration-500 group-hover:via-[#0B0B0C]/80" />
+        <div className="mt-14 flex flex-wrap justify-center gap-6">
+          {FEATURED_COLLECTIONS.map((col) => {
+            const liveCount = PORTFOLIO_PHOTOS.filter(
+              (p) => p.category === col.id
+            ).length;
+            return (
+              <button
+                key={col.id}
+                type="button"
+                onClick={() => handleSelect(col.id)}
+                className="group relative flex aspect-[4/5] w-full flex-col justify-end overflow-hidden border border-[#27272C] bg-[#121215] text-left focus:outline-none focus:ring-2 focus:ring-[#D4B483] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+              >
+                <img
+                  src={col.coverUrl}
+                  alt={`${col.title} photography collection`}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-[#0B0B0C]/75 to-[#0B0B0C]/15 transition-opacity duration-500 group-hover:via-[#0B0B0C]/80" />
 
-              <span className="absolute right-5 top-5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F4F1EA]/30 bg-[#0B0B0C]/65 text-[#F4F1EA] backdrop-blur-sm transition-all duration-300 group-hover:border-[#D4B483] group-hover:bg-[#D4B483] group-hover:text-[#0B0B0C]">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-
-              <div className="relative z-10 p-6">
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E8D4B0]">
-                  {col.subtitle}
+                <span className="absolute right-5 top-5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F4F1EA]/30 bg-[#0B0B0C]/65 text-[#F4F1EA] backdrop-blur-sm transition-all duration-300 group-hover:border-[#D4B483] group-hover:bg-[#D4B483] group-hover:text-[#0B0B0C]">
+                  <ArrowUpRight className="h-4 w-4" />
                 </span>
 
-                <h3 className="mt-2 font-serif text-3xl font-normal text-[#F4F1EA]">
-                  {col.title}
-                </h3>
+                <div className="relative z-10 p-6">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E8D4B0]">
+                    {col.subtitle}
+                  </span>
 
-                <p className="mt-2 text-xs font-light leading-relaxed text-[#F4F1EA]/85">
-                  {col.description}
-                </p>
+                  <h3 className="mt-2 font-serif text-3xl font-normal text-[#F4F1EA]">
+                    {col.title}
+                  </h3>
 
-                <p className="mt-4 text-[10px] uppercase tracking-[0.22em] text-[#D4B483]/90">
-                  {col.count} Selected Frames
-                </p>
-              </div>
-            </button>
-          ))}
+                  <p className="mt-2 text-xs font-light leading-relaxed text-[#F4F1EA]/85">
+                    {col.description}
+                  </p>
+
+                  <p className="mt-4 text-[10px] uppercase tracking-[0.22em] text-[#D4B483]/90">
+                    {liveCount} Selected Frames
+                  </p>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

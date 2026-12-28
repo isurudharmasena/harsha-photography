@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { SITE_INFO } from '../data/portfolioData';
 
-const SESSION_OPTIONS = ['Graduation', 'Birthday', 'Casual', 'Other'];
+const SESSION_OPTIONS = ['Graduation', 'Birthday', 'Casual', 'Maternity', 'Other'];
 const REFERRAL_OPTIONS = [
   'Facebook Ads',
   'Google search',
@@ -282,7 +282,7 @@ export function ContactSection({ preselectedSession }) {
                     <span className="block text-[11px] font-medium uppercase tracking-[0.2em] text-[#A3A098]">
                       What type of session are you looking for?
                     </span>
-                    <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                    <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
                       {SESSION_OPTIONS.map((option) => {
                         const selected = formData.sessionType === option;
                         return (

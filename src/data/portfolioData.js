@@ -55,6 +55,7 @@ export const CATEGORIES = [
   { id: 'graduation', label: 'Graduation' },
   { id: 'birthday', label: 'Birthday' },
   { id: 'casual', label: 'Casual & Family' },
+  { id: 'maternity', label: 'Maternity' },
   { id: 'events', label: 'Events & Headshots' },
 ];
 
@@ -67,7 +68,7 @@ export const FEATURED_COLLECTIONS = [
       'Poised campus portraits and joyful candid moments celebrating your milestone across Winnipeg.',
     coverUrl:
       'https://images-pw.pixieset.com/elementfield/3x5Mo1K/Randupama_2025-8-08c0c680-2500.jpg',
-    count: 8,
+    count: 12,
   },
   {
     id: 'birthday',
@@ -87,7 +88,16 @@ export const FEATURED_COLLECTIONS = [
       'Relaxed outdoor and seasonal sessions—from golden Manitoba autumns to Riding Mountain.',
     coverUrl:
       'https://images-pw.pixieset.com/elementfield/mylzdWR/Amber_2025-1-df100101-2500.jpg',
-    count: 8,
+    count: 10,
+  },
+  {
+    id: 'maternity',
+    title: 'Maternity',
+    subtitle: 'New Beginnings',
+    description:
+      'Warm, intimate portraits celebrating the quiet joy and anticipation of welcoming new life.',
+    coverUrl: './images/maternity/maternity_subhashini_26-06.jpg',
+    count: 3,
   },
   {
     id: 'events',
@@ -97,7 +107,7 @@ export const FEATURED_COLLECTIONS = [
       'Atmospheric live concert coverage alongside crisp corporate and personal brand portraits.',
     coverUrl:
       'https://images-pw.pixieset.com/elementfield/na8ljQy/ananthayata-2-7-3add9e64-1000.jpg',
-    count: 6,
+    count: 7,
   },
 ];
 
@@ -328,6 +338,96 @@ export const PORTFOLIO_PHOTOS = [
     location: 'Winnipeg, MB',
     featured: false,
   },
+  {
+    id: 'maternity-1',
+    url: './images/maternity/maternity_subhashini_26-06.jpg',
+    title: 'Waiting for Little Feet',
+    category: 'maternity',
+    categoryLabel: 'Maternity',
+    location: 'Winnipeg, MB',
+    featured: true,
+  },
+  {
+    id: 'grad-9',
+    url: './images/graduation/graduation_chathuri-18.jpg',
+    title: 'Graduation Portrait',
+    category: 'graduation',
+    categoryLabel: 'Graduation',
+    location: 'Winnipeg, MB',
+    featured: false,
+  },
+  {
+    id: 'casual-9',
+    url: './images/casual/karan_26-32.jpg',
+    title: 'Golden Autumn Family',
+    category: 'casual',
+    categoryLabel: 'Casual & Family',
+    location: 'Winnipeg, MB',
+    featured: true,
+  },
+  {
+    id: 'event-7',
+    url: './images/events/rangana_26-099.jpg',
+    title: 'Rangana Cultural Stage',
+    category: 'events',
+    categoryLabel: 'Events & Headshots',
+    location: 'Winnipeg, MB',
+    featured: true,
+  },
+  {
+    id: 'maternity-2',
+    url: './images/maternity/maternity_subhashini_26-01.jpg',
+    title: 'Heart of Anticipation',
+    category: 'maternity',
+    categoryLabel: 'Maternity',
+    location: 'Winnipeg, MB',
+    featured: false,
+  },
+  {
+    id: 'grad-10',
+    url: './images/graduation/graduation_shalini-19.jpg',
+    title: 'Convocation Milestone',
+    category: 'graduation',
+    categoryLabel: 'Graduation',
+    location: 'Winnipeg, MB',
+    featured: false,
+  },
+  {
+    id: 'casual-10',
+    url: './images/casual/janesh_fall-15.jpg',
+    title: 'Autumn Baby Portrait',
+    category: 'casual',
+    categoryLabel: 'Casual & Family',
+    location: 'Winnipeg, MB',
+    featured: false,
+  },
+  {
+    id: 'grad-11',
+    url: './images/graduation/graduation_shan-20.jpg',
+    title: 'Honours Celebration',
+    category: 'graduation',
+    categoryLabel: 'Graduation',
+    location: 'Winnipeg, MB',
+    featured: false,
+  },
+  {
+    id: 'maternity-3',
+    url: './images/maternity/maternity_subhashini_26-07.jpg',
+    title: 'Little Booties Keepsake',
+    category: 'maternity',
+    categoryLabel: 'Maternity',
+    location: 'Winnipeg, MB',
+    featured: false,
+  },
+  {
+    id: 'grad-12',
+    url: './images/graduation/graduation_sulalitha-7.jpg',
+    title: 'Academic Achievement',
+    category: 'graduation',
+    categoryLabel: 'Graduation',
+    location: 'Winnipeg, MB',
+    featured: false,
+  },
 ];
 
 export const SERVICES = [
@@ -386,5 +486,19 @@ export const SERVICES = [
       'Flexible licensing & quick delivery',
     ],
     sessionType: 'Other',
+  },
+  {
+    id: 'maternity',
+    number: '05',
+    title: 'Maternity Sessions',
+    duration: '30 Mins – 1 Hour · Golden Hour / Outdoor',
+    description:
+      'Warm, heartfelt maternity sessions celebrating this special chapter—capturing tender details, partner portraits, and natural golden-hour glow.',
+    highlights: [
+      'Gentle, comfortable posing & guidance',
+      'Partner & keepsake detail portraits',
+      'Print-ready curated online gallery',
+    ],
+    sessionType: 'Maternity',
   },
 ];
